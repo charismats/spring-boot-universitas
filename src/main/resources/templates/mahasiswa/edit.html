@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title>TODO supply a title</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    </head>
+    <body>
+        <div class="container">
+            <div class="row">
+                <div class="col">
+                    <h1>Edit Mahasiswa</h1>
+                    <form method="post" th:object="${mahasiswaDto}">
+                        
+                        <div class="mb-3">
+                            <label for="nim" class="form-label">ID</label>
+                            <input readonly type="text" class="form-control" id="nim" th:value="${mahasiswa.id}">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="nim" class="form-label">NIM</label>
+                            <p th:if="${#fields.hasErrors('nim')}" th:errorClass="text-danger" th:errors="${mahasiswaDto.nim}"></p>
+                            <input type="text" class="form-control" id="nim" th:field="${mahasiswaDto.nim}">
+                        </div>
+                        <div class="mb-3">
+                            <label for="nama" class="form-label">NAMA</label>
+                            <p th:if="${#fields.hasErrors('nama')}" th:errorClass="text-danger" th:errors="${mahasiswaDto.nama}"></p>
+                            <input type="text" class="form-control" id="nama" th:field="${mahasiswaDto.nama}">
+                        </div>
+                        <div class="mb-3">
+                            <label for="semester" class="form-label">SEMESTER</label>
+                            <p th:if="${#fields.hasErrors('semester')}" th:errorClass="text-danger" th:errors="${mahasiswaDto.semester}"></p>
+                            <input type="text" class="form-control" id="semester" th:field="${mahasiswaDto.semester}">
+                        </div>
+                        <div class="mb-3">
+                            <label for="ipk" class="form-label">IPK</label>
+                            <p th:if="${#fields.hasErrors('ipk')}" th:errorClass="text-danger" th:errors="${mahasiswaDto.ipk}"></p>
+                            <input type="text" class="form-control" id="ipk" th:field="${mahasiswaDto.ipk}">
+                        </div>
+                        <a class="btn btn-danger" href="/mahasiswa">Back</a>
+                        <button type="submit" class="btn btn-primary">Submit</button>
+                        
+                    </form>
+                </div>
+            </div>
+
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+    </body>
+</html>
